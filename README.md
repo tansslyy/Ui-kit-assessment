@@ -1,73 +1,79 @@
-# React + TypeScript + Vite
+A small React component library built with TypeScript, Vite, and Storybook.
+The goal was to create isolated, reusable components without relying on external UI libraries.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Setup & Running
 
-Currently, two official plugins are available:
+1.  **Clone the repo:**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+    ```bash
+    git clone [https://github.com/tansslyy/Ui-kit-assessment.git](https://github.com/tansslyy/Ui-kit-assessment.git)
+    cd ui-kit-assessment
+    ```
 
-## React Compiler
+2.  **Install dependencies:**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+    ```bash
+    npm install
+    ```
 
-## Expanding the ESLint configuration
+3.  **Run Storybook:**
+    ```bash
+    npm run storybook
+    ```
+    The interface will be available at `http://localhost:6006`.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Components
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### 1. Input
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+A controlled input component that handles different types and states.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Functionality:**
+  - Supports `text`, `password`, `number`, `email`.
+  - Password visibility toggle (custom SVG icons).
+  - Clear button appears when input has value.
+  - Error state styling.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+|                  Default State                   |                  Password & Error                  |
+| :----------------------------------------------: | :------------------------------------------------: |
+| ![Input Default](./src/assets/input-default.png) | ![Input Password](./src/assets/input-password.png) |
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+---
+
+### 2. Toast Notification
+
+Feedback component with auto-dismiss logic.
+
+- **Functionality:**
+  - 4 types: `success`, `error`, `warning`, `info`.
+  - Auto-closes after a specified duration (default is 3000ms).
+  - Slide-in animation using CSS keyframes.
+
+|                      Success                      |                    Error                     |
+| :-----------------------------------------------: | :------------------------------------------: |
+| ![Toast Success](./src/assets/toast-succcess.png) | ![Toast Error](./src/assets/toast-error.png) |
+
+---
+
+### 3. Sidebar Menu
+
+Recursive navigation drawer.
+
+- **Functionality:**
+  - Handles nested items (unlimited depth) via recursion.
+  - Smooth transition/animation from the right.
+  - Backdrop blur effect (overlay) closes the menu on click.
+
+|                       Closed                       |                 Open (Nested)                  |
+| :------------------------------------------------: | :--------------------------------------------: |
+| ![Sidebar Closed](./src/assets/sidebar-closed.png) | ![Sidebar Open](./src/assets/sidebar-open.png) |
+
+---
+
+## Storybook Overview
+
+General view of the component library in Storybook:
+
+![Storybook UI](./src/assets/storybook-ui.png)
